@@ -3,9 +3,8 @@
 <plist version="1.0">
 <dict>
 	<key>Description</key>
-	<string>Downloads the selected Turbo pkg from Zentral's S3 download page.
-		Leave PRE_RELEASE as stable for the left Stable card, or set it to edge
-		for the Bleeding edge pre-release card.</string>
+	<string>Downloads the Turbo pkg for the selected channel. The version comes from releases.yaml
+		on Zentral's S3 bucket. Set PRE_RELEASE to stable (default) or edge.</string>
 	<key>Identifier</key>
 	<string>com.github.autopkg.zentral.turbo.download</string>
 	<key>Input</key>
@@ -15,7 +14,7 @@
 		<key>PRE_RELEASE</key>
 		<string>stable</string>
 		<key>Comment</key>
-		<string>PRE_RELEASE maps to the page card class: stable is the default release, edge is the Bleeding edge pre-release.</string>
+		<string>PRE_RELEASE is the channel key in releases.yaml: stable or edge.</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.0</string>
@@ -27,22 +26,9 @@
 			<key>Arguments</key>
 			<dict>
 				<key>url</key>
-				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/index.html</string>
+				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/releases.yaml</string>
 				<key>re_pattern</key>
-				<string>&lt;a class="card %PRE_RELEASE%" href="(https://zentral-pro-services-public\.s3\.eu-central-1\.amazonaws\.com/turbo/Turbo-[0-9]+(?:\.[0-9]+)+\.pkg)"&gt;</string>
-				<key>result_output_var_name</key>
-				<string>download_url</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>Processor</key>
-			<string>URLTextSearcher</string>
-			<key>Arguments</key>
-			<dict>
-				<key>url</key>
-				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/index.html</string>
-				<key>re_pattern</key>
-				<string>&lt;a class="card %PRE_RELEASE%" href="https://zentral-pro-services-public\.s3\.eu-central-1\.amazonaws\.com/turbo/Turbo-([0-9]+(?:\.[0-9]+)+)\.pkg"&gt;</string>
+				<string>%PRE_RELEASE%: v([0-9.]+)</string>
 				<key>result_output_var_name</key>
 				<string>version</string>
 			</dict>
@@ -53,7 +39,7 @@
 			<key>Arguments</key>
 			<dict>
 				<key>url</key>
-				<string>%download_url%</string>
+				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/Turbo-%version%.pkg</string>
 				<key>filename</key>
 				<string>%NAME%-%version%.pkg</string>
 			</dict>
