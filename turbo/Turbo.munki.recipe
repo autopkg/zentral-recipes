@@ -38,6 +38,53 @@
 	<array>
 		<dict>
 			<key>Processor</key>
+			<string>MunkiPkginfoMerger</string>
+			<key>Arguments</key>
+			<dict>
+				<key>additional_pkginfo</key>
+				<dict>
+					<key>version</key>
+					<string>%version%</string>
+					<key>installcheck_script</key>
+					<string>#!/bin/zsh
+
+minimum="%version%"
+TURBOCTL="/Applications/Turbo.app/Contents/MacOS/turboctl"
+INFOPLIST="/Applications/Turbo.app/Contents/Info.plist"
+PLISTBUDDY="/usr/libexec/PlistBuddy"
+
+# Make sure turboctl exists and is executable
+if [[ ! -x "${TURBOCTL}" ]]; then
+	echo "turboctl not found or not executable"
+	exit 0
+fi
+
+# Get Turbo version
+current="$("${PLISTBUDDY}" -c "Print :CFBundleShortVersionString" "${INFOPLIST}" 2&gt;/dev/null || true)"
+if [[ -z "${current}" ]]; then
+	echo "ERROR: failed to read CFBundleShortVersionString from ${INFOPLIST}"
+	exit 0
+fi
+
+# Version comparison
+autoload -Uz is-at-least
+if ! is-at-least "${minimum}" "${current}"; then
+	echo "Turbo version ${current} does not meet the minimum version requirement of ${minimum}"
+	exit 0
+fi
+
+# Make sure Turbo is running
+if ! "${TURBOCTL}" status &gt;/dev/null 2&gt;&amp;1; then
+	echo "turboctl status failed"
+	exit 0
+fi
+
+exit 1</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>Processor</key>
 			<string>MunkiImporter</string>
 			<key>Arguments</key>
 			<dict>
