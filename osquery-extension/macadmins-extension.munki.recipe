@@ -21,7 +21,7 @@
             <key>description</key>
             <string>macadmins-extension, an osquery extension for endpoint engineers.</string>
             <key>display_name</key>
-            <string>macadmins_extension</string>
+            <string>Mac Admins osquery extension</string>
             <key>unattended_install</key>
             <true/>
             <key>category</key>
