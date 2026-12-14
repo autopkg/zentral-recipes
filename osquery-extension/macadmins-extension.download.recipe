@@ -11,7 +11,7 @@
 		<key>GITHUB_REPO</key>
 		<string>macadmins/osquery-extension</string>
 		<key>NAME</key>
-		<string>macadmins-extension</string>
+		<string>macadmins_extension</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.0</string>
@@ -20,6 +20,8 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
+				<key>asset_regex</key>
+				<string>macadmins_extension\.zip</string>
 				<key>github_repo</key>
 				<string>%GITHUB_REPO%</string>
 				<key>include_prereleases</key>
@@ -53,6 +55,17 @@
 			</dict>
 			<key>Processor</key>
 			<string>Unarchiver</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>input_path</key>
+				<string>%RECIPE_CACHE_DIR%/unpack/macadmins_extension/darwin/macadmins_extension.ext</string>
+				<key>requirement</key>
+				<string>identifier "macadmins_extension" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = T4SK8ZXCXG</string>
+			</dict>
+			<key>Processor</key>
+			<string>CodeSignatureVerifier</string>
 		</dict>
 	</array>
 </dict>

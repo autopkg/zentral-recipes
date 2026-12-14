@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>Description</key>
-    <string>Downloads, packages and installs the latest version of macadmins-extension, an osquery extension for endpoint engineers. installs to/opt/osquery-extensions/macadmins_extension.ext</string>
+    <string>Downloads, packages and installs the latest version of macadmins-extension, an osquery extension for endpoint engineers. The resulting package installs to /opt/osquery-extensions/macadmins_extension.ext</string>
     <key>Identifier</key>
     <string>com.github.zentralpro.install.macadmins-extension</string>
     <key>Input</key>
     <dict>
 			<key>NAME</key>
-			<string>macadmins-extension</string>
+			<string>macadmins_extension</string>
 		</dict>
     <key>MinimumVersion</key>
     <string>1.0.0</string>
