@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTDPLIST1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
 		<key>Description</key>
@@ -10,8 +10,6 @@
 		<dict>
 			<key>NAME</key>
 			<string>macadmins-extension</string>
-			<key>PKG_ID</key>
-			<string>org.macadmins.osquery-extension</string>
 		</dict>
 		<key>MinimumVersion</key>
 		<string>1.0.0</string>
@@ -41,7 +39,7 @@
 				<key>Arguments</key>
 				<dict>
 					<key>source_path</key>
-					<string>%RECIPE_CACHE_DIR%/unpack/macadmins_extension/Darwin/macadmins_extension.ext</string>
+					<string>%RECIPE_CACHE_DIR%/unpack/macadmins_extension/darwin/macadmins_extension.ext</string>
 					<key>destination_path</key>
 					<string>%pkgroot%/opt/osquery-extensions/macadmins_extension.ext</string>
 					<key>overwrite</key>
@@ -87,7 +85,6 @@
 					<key>path_list</key>
 					<array>
 						<string>%RECIPE_CACHE_DIR%/unpack</string>
-						<string>%pkgroot%</string>
 					</array>
 				</dict>
 			</dict>

@@ -19,17 +19,17 @@
                 <string>Production</string>
             </array>
             <key>description</key>
-            <string>macadmins-extension, an osquery extension for endpoint engineers.
-Release Notes:
-%release_notes%</string>
+            <string>macadmins-extension, an osquery extension for endpoint engineers.</string>
             <key>display_name</key>
             <string>macadmins_extension</string>
             <key>unattended_install</key>
             <true/>
             <key>category</key>
             <string>Utilities</string>
-            <key>tools</key>
+            <key>developer</key>
             <string>macadmins</string>
+            <key>name</key>
+            <string>%NAME%</string>
 		</dict>	
 	</dict>
 	<key>MinimumVersion</key>
@@ -38,24 +38,14 @@ Release Notes:
 	<string>com.github.zentralpro.pkg.macadmins-extension</string>
 	<key>Process</key>
 	<array>
-		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>additional_pkginfo</key>
-				<dict>
-				</dict>
-			</dict>
-			<key>Processor</key>
-			<string>MunkiPkginfoMerger</string>
-		</dict>
  		<dict>
 			<key>Arguments</key>
 			<dict>
 				<key>faux_root</key>
-				<string>%RECIPE_CACHE_DIR%/%NAME%-pkg</string>
+				<string>%pkgroot%</string>
 				<key>installs_item_paths</key>
 				<array>
-					<string>/opt/osqery-extensions/macadmins-extension.ext</string>
+					<string>/opt/osquery-extensions/macadmins_extension.ext</string>
 				</array>
 			</dict>
 			<key>Processor</key>
