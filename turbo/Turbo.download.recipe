@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>Description</key>
-	<string>Downloads the Turbo pkg for the selected channel. The version comes from releases.yaml
+	<string>Downloads the Turbo pkg for the selected channel. The version comes from releases.plist
 		on Zentral's S3 bucket. Set PRE_RELEASE to stable (default) or edge.</string>
 	<key>Identifier</key>
 	<string>com.github.autopkg.zentral.turbo.download</string>
@@ -14,7 +14,7 @@
 		<key>PRE_RELEASE</key>
 		<string>stable</string>
 		<key>Comment</key>
-		<string>PRE_RELEASE is the channel key in releases.yaml: stable or edge.</string>
+		<string>PRE_RELEASE is the channel key in releases.plist: stable or edge.</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.0</string>
@@ -22,15 +22,24 @@
 	<array>
 		<dict>
 			<key>Processor</key>
-			<string>URLTextSearcher</string>
+			<string>URLDownloader</string>
 			<key>Arguments</key>
 			<dict>
 				<key>url</key>
-				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/releases.yaml</string>
-				<key>re_pattern</key>
-				<string>%PRE_RELEASE%: v([0-9.]+)</string>
-				<key>result_output_var_name</key>
-				<string>version</string>
+				<string>https://zentral-pro-services-public.s3.eu-central-1.amazonaws.com/turbo/releases.plist</string>
+				<key>filename</key>
+				<string>releases.plist</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>Versioner</string>
+			<key>Arguments</key>
+			<dict>
+				<key>input_plist_path</key>
+				<string>%pathname%</string>
+				<key>plist_version_key</key>
+				<string>%PRE_RELEASE%</string>
 			</dict>
 		</dict>
 		<dict>
